@@ -1,0 +1,282 @@
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fa;
+    color: #14243b;
+}
+
+.auth-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.auth-intro {
+    background: #0d1b32;
+    color: white;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-intro h1 {
+    color: #45dfc3;
+    font-size: 34px;
+}
+
+.auth-intro h2 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.auth-intro p {
+    color: #b8c9dd;
+    line-height: 1.8;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 40px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d6dfe9;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #0d9488;
+    outline-offset: 1px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 16px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #087f73;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #06675f;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: transparent;
+    color: #087f73;
+    border: 1px solid #087f73;
+}
+
+#dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #0d1b32;
+    color: white;
+    padding: 30px 22px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    color: #45dfc3;
+}
+
+.sidebar-caption {
+    color: #9fb1c9;
+    font-size: 13px;
+}
+
+.sidebar nav {
+    margin-top: 45px;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 15px 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.sidebar nav a:hover {
+    background: #20314c;
+}
+
+.logout-button {
+    margin-top: 40px;
+    background: #263650;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 36px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #64748b;
+}
+
+.lab-label {
+    background: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.balance-card {
+    padding: 32px;
+    border-radius: 16px;
+    color: white;
+    background: linear-gradient(
+        120deg,
+        #112540,
+        #087f73
+    );
+    margin-bottom: 35px;
+}
+
+.balance-card h2 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.operation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e1e7ef;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+#history {
+    margin-top: 25px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e6edf3;
+    font-size: 14px;
+}
+
+th {
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    margin-top: 35px;
+    font-size: 12px;
+}
+
+.success {
+    color: #087f73;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+@media (max-width: 850px) {
+    .auth-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-intro {
+        padding: 35px;
+    }
+
+    .auth-intro h2 {
+        font-size: 30px;
+    }
+
+    #dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        margin-top: 15px;
+    }
+
+    .operation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}

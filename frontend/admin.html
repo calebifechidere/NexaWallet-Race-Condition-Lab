@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NexaWallet Administration</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/admin.js" defer></script>
+
+</head>
+
+<body>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <p class="eyebrow">SECURITY MANAGEMENT</p>
+            <h1>NexaWallet Administration</h1>
+        </div>
+
+        <span class="lab-label">ADMIN PORTAL</span>
+    </header>
+
+    <a href="/">Return to wallet</a>
+
+    <p id="admin-message" role="status"></p>
+
+    <section id="admin-content" hidden>
+
+        <section class="operation-grid">
+
+            <div class="panel">
+                <p>Registered users</p>
+                <h2 id="total-users">0</h2>
+            </div>
+
+            <div class="panel">
+                <p>Wallet accounts</p>
+                <h2 id="total-wallets">0</h2>
+            </div>
+
+            <div class="panel">
+                <p>Transactions</p>
+                <h2 id="total-transactions">0</h2>
+            </div>
+
+            <div class="panel">
+                <p>Transfers</p>
+                <h2 id="total-transfers">0</h2>
+            </div>
+
+            <div class="panel">
+                <p>Audit events</p>
+                <h2 id="total-audit-events">0</h2>
+            </div>
+
+        </section>
+
+        <section class="panel" style="margin-top:25px">
+
+            <h2>Registered users</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="admin-users"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel" style="margin-top:25px">
+
+            <h2>Security audit logs</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="admin-logs"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <button id="refresh-admin">
+            Refresh dashboard
+        </button>
+
+    </section>
+
+    <footer>
+        NexaWallet — Authorised academic simulation.
+    </footer>
+
+</main>
+
+</body>
+</html>

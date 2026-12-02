@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NexaWallet</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+
+<section id="auth-section" class="auth-screen">
+
+    <div class="auth-intro">
+        <h1>NexaWallet</h1>
+        <h2>Your digital wallet.</h2>
+        <p>
+            Manage your simulated funds, transfer money
+            and monitor your transactions.
+        </p>
+        <small>Academic demonstration. No real money.</small>
+    </div>
+
+    <div class="auth-card">
+
+        <form id="login-form">
+            <h2>Welcome back</h2>
+            <p>Sign in to your account.</p>
+
+            <label for="login-email">Email address</label>
+            <input id="login-email"
+                   type="email"
+                   autocomplete="username"
+                   required>
+
+            <label for="login-password">Password</label>
+            <input id="login-password"
+                   type="password"
+                   autocomplete="current-password"
+                   required>
+
+            <button type="submit">Sign in</button>
+
+            <button type="button"
+                    class="secondary"
+                    id="show-register">
+                Create an account
+            </button>
+        </form>
+
+        <form id="register-form" hidden>
+
+            <h2>Create an account</h2>
+
+            <label for="register-name">Full name</label>
+            <input id="register-name" required>
+
+            <label for="register-email">Email address</label>
+            <input id="register-email"
+                   type="email" required>
+
+            <label for="register-password">Password</label>
+            <input id="register-password"
+                   type="password"
+                   autocomplete="new-password"
+                   minlength="12" required>
+
+            <button type="submit">Register</button>
+
+            <button type="button"
+                    class="secondary"
+                    id="show-login">
+                Back to login
+            </button>
+
+        </form>
+
+        <p id="auth-message" role="status"></p>
+
+    </div>
+
+</section>
+
+
+<section id="dashboard" hidden>
+
+    <aside class="sidebar">
+
+        <h2>NexaWallet</h2>
+        <p class="sidebar-caption">Personal banking</p>
+
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#operations">Transactions</a>
+            <a href="#history">Activity history</a>
+        </nav>
+
+        <button id="logout-button"
+                class="logout-button">
+            Sign out
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <p class="eyebrow">WALLET OVERVIEW</p>
+                <h1 id="welcome-name">Welcome</h1>
+            </div>
+
+            <span class="lab-label">ACADEMIC LAB</span>
+        </header>
+
+        <section id="overview" class="balance-card">
+
+            <p>Available balance</p>
+
+            <h2 id="wallet-balance">₦0.00</h2>
+
+            <p>NGN · Simulated funds</p>
+
+        </section>
+
+        <section id="operations">
+
+            <h2>Quick transactions</h2>
+
+            <div class="operation-grid">
+
+                <form id="deposit-form" class="panel">
+                    <h3>Deposit funds</h3>
+
+                    <label for="deposit-amount">
+                        Amount (NGN)
+                    </label>
+
+                    <input id="deposit-amount"
+                           type="number"
+                           min="0.01"
+                           max="1000000"
+                           step="0.01"
+                           required>
+
+                    <button type="submit">
+                        Deposit
+                    </button>
+                </form>
+
+                <form id="withdraw-form" class="panel">
+                    <h3>Withdraw funds</h3>
+
+                    <label for="withdraw-amount">
+                        Amount (NGN)
+                    </label>
+
+                    <input id="withdraw-amount"
+                           type="number"
+                           min="0.01"
+                           max="1000000"
+                           step="0.01"
+                           required>
+
+                    <button type="submit">
+                        Withdraw
+                    </button>
+                </form>
+
+                <form id="transfer-form" class="panel">
+
+                    <h3>Send money</h3>
+
+                    <label for="recipient-email">
+                        Recipient email
+                    </label>
+
+                    <input id="recipient-email"
+                           type="email" required>
+
+                    <label for="transfer-amount">
+                        Amount (NGN)
+                    </label>
+
+                    <input id="transfer-amount"
+                           type="number"
+                           min="0.01"
+                           max="1000000"
+                           step="0.01"
+                           required>
+
+                    <button type="submit">
+                        Transfer
+                    </button>
+
+                </form>
+
+            </div>
+
+            <p id="operation-message" role="status"></p>
+
+        </section>
+
+        <section id="history" class="panel">
+
+            <h2>Transaction history</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction-list">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            NexaWallet — Academic simulation only.
+            No real financial transactions.
+        </footer>
+
+    </main>
+
+</section>
+
+</body>
+</html>

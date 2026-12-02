@@ -1,0 +1,34 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Sensitive environment configuration
+.env
+.env.*
+!.env.example
+
+# Testing and coverage
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Logs and sensitive evidence
+logs/
+*.log
+*cookies.txt
+*.pem
+*.key
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
