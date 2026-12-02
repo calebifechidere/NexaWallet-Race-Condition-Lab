@@ -32,3 +32,6 @@ logs/
 
 # Operating system files
 .DS_Store
+
+# Local security assessment evidence
+evidence/
