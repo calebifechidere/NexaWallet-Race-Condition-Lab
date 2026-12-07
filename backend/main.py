@@ -15,6 +15,7 @@ from backend.routes.auth import router as auth_router
 from backend.routes.wallet import router as wallet_router
 from backend.routes.transfer import router as transfer_router
 from backend.routes.admin import router as admin_router
+from backend.routes.lab import router as lab_router
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -33,6 +34,7 @@ app.include_router(auth_router)
 app.include_router(wallet_router)
 app.include_router(transfer_router)
 app.include_router(admin_router)
+app.include_router(lab_router)
 
 app.mount(
     "/static",
@@ -46,6 +48,14 @@ def home():
     return FileResponse(
         FRONTEND_DIR / "index.html"
     )
+
+
+@app.get("/lab")
+def race_condition_lab():
+    return FileResponse(
+        FRONTEND_DIR / "lab.html"
+    )
+
 
 
 @app.get("/health")

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaWallet | Race Condition Evidence Monitor</title>
+    <link rel="stylesheet" href="/static/css/lab.css">
+    <script src="/static/js/lab.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <h1>NexaWallet</h1>
+        <p>RACE CONDITION CAPSTONE</p>
+        <nav>
+            <a href="/">Wallet Dashboard</a>
+            <a id="admin-nav-link" href="/static/admin.html" hidden>Administration</a>
+            <a href="/lab" class="active">Race Condition Evidence</a>
+        </nav>
+        <div class="scope">LOCAL ACADEMIC ENVIRONMENT<br>FICTIONAL ACCOUNTS ONLY</div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <p class="eyebrow">BURP SUITE DEMONSTRATION</p>
+                <h2>Double-Spending Evidence Monitor</h2>
+            </div>
+            <span class="badge">CWE-362</span>
+        </header>
+
+        <section class="intro">
+            <h3>Use your currently signed-in NexaWallet account</h3>
+            <p>
+                This page monitors your real NexaWallet balance and transaction history.
+                It does not create another wallet, copy a balance, or send withdrawals.
+                Use Burp Suite to capture the normal withdrawal request and submit the
+                concurrent requests from Repeater.
+            </p>
+            <p class="notice">
+                All activity is intended for this fictional, locally hosted academic
+                application. Keep the server bound to 127.0.0.1 and use simulated funds only.
+            </p>
+            <p id="lab-status" role="status" aria-live="polite">Checking your signed-in account...</p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CURRENT SESSION</p>
+                    <h3>Your wallet account</h3>
+                </div>
+                <button id="refresh-all" class="secondary" type="button">Refresh account</button>
+            </div>
+            <div class="account-grid">
+                <article class="account-card">
+                    <span>Signed-in user</span>
+                    <strong id="account-name">--</strong>
+                    <small id="account-email">--</small>
+                </article>
+                <article class="account-card">
+                    <span>Actual NexaWallet balance</span>
+                    <strong id="wallet-balance">--</strong>
+                    <small id="wallet-meta">Wallet --</small>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel burp-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BURP SUITE TARGET</p>
+                    <h3>Normal withdrawal endpoint</h3>
+                </div>
+                <span class="endpoint-badge">POST</span>
+            </div>
+            <pre class="endpoint">/api/wallet/withdraw</pre>
+            <p>
+                Capture a legitimate withdrawal request while signed in as the account
+                shown above. In Repeater, work with two copies of that request and use
+                Burp's parallel request-group feature. Both requests must retain the
+                same session cookie so they act on this account.
+            </p>
+            <p class="notice warning-notice">
+                Do not add a user ID or wallet ID to the request body. The server derives
+                the wallet from your authenticated session. Do not test another user's account.
+            </p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BEFORE / AFTER EVIDENCE</p>
+                    <h3>Read-only baseline and comparison</h3>
+                </div>
+                <div class="button-row">
+                    <button id="capture-baseline" class="secondary" type="button">Capture baseline</button>
+                    <button id="compare-current" type="button" disabled>Compare after Burp test</button>
+                </div>
+            </div>
+            <p class="hint">
+                Capturing a baseline only reads your current balance and transaction IDs.
+                It does not modify the wallet or send a transaction.
+            </p>
+            <div id="baseline-summary" class="result-box">No baseline captured yet.</div>
+            <div id="comparison-result" class="result-box">After using Burp Suite, refresh the account and compare it with the baseline.</div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ACTUAL APPLICATION RECORDS</p>
+                    <h3>NexaWallet transaction history</h3>
+                </div>
+                <span id="transaction-count" class="badge">0 transactions</span>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Recorded</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-list">
+                        <tr><td colspan="5">Sign in to view your transactions.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EVIDENCE EXPORT</p>
+                    <h3>Account snapshots</h3>
+                </div>
+                <button id="download-evidence" class="secondary" type="button" disabled>
+                    Export JSON evidence
+                </button>
+            </div>
+            <pre id="evidence">Capture a baseline and refresh after your Burp test to prepare an evidence export.</pre>
+        </section>
+
+        <footer>
+            NexaWallet Academic Capstone | Read-only evidence monitor | Fictional local application
+        </footer>
+    </main>
+</body>
+</html>

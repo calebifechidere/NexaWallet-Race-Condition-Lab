@@ -31,3 +31,15 @@ class TransactionResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class WithdrawalResponse(BaseModel):
+    id: int
+    reference: str
+    wallet_id: int
+    transaction_type: str
+    amount: Decimal
+    status: str
+    created_at: datetime
+    observed_balance: Decimal
+    resulting_balance: Decimal

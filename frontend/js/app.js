@@ -62,6 +62,12 @@ async function refreshDashboard() {
     el("welcome-name").textContent =
         `Welcome, ${user.full_name}`;
 
+    // Every authenticated user can open the read-only evidence monitor for their own wallet.
+    const labLink = el("lab-nav-link");
+    if (labLink) {
+        labLink.hidden = false;
+    }
+
     el("wallet-balance").textContent =
         currency(wallet.balance);
 
